@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Face Recognition</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            margin-top: 40px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        video {
+            border-radius: 12px;
+            border: 3px solid #3b82f6;
+        }
+
+        input {
+            margin: 10px;
+            padding: 10px;
+            width: 200px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .register {
+            background: #22c55e;
+            color: white;
+        }
+
+        .recognize {
+            background: #3b82f6;
+            color: white;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .success {
+            color: #22c55e;
+        }
+
+        .error {
+            color: #ef4444;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🏥 Mask-Aware Face Recognition</h1>
+
+    <div class="card">
+        <video id="video" width="400" autoplay></video>
+
+        <br><br>
+
+        <input id="name" placeholder="Enter Name">
+        <input id="uid" placeholder="Enter ID">
+
+        <br>
+
+        <button class="register" onclick="register()">Register</button>
+        <button class="recognize" onclick="recognize()">Recognize</button>
+
+        <div id="result"></div>
+    </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
