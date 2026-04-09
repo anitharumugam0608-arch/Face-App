@@ -2,7 +2,6 @@ from flask import Flask, render_template, request, jsonify
 import numpy as np
 import json
 import os
-from deepface import DeepFace
 import base64
 import cv2
 
@@ -11,10 +10,20 @@ app = Flask(__name__)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_FILE = os.path.join(BASE_DIR, "embeddings.json")
 THRESHOLD = 0.6
+MODEL_NAME = os.getenv("DEEPFACE_MODEL", "SFace")
+DETECTOR_BACKEND = os.getenv("DEEPFACE_DETECTOR", "opencv")
 
-print("🚀 Loading DeepFace model...")
-DeepFace.build_model("ArcFace")
-print("✅ Model loaded!")
+
+def represent_face(face_img):
+    # Import DeepFace lazily so the app can boot and bind the HTTP port first.
+    from deepface import DeepFace
+
+    return DeepFace.represent(
+        img_path=face_img,
+        enforce_detection=False,
+        model_name=MODEL_NAME,
+        detector_backend=DETECTOR_BACKEND,
+    )[0]["embedding"]
 
 # ---------------- LOAD DATABASE ----------------
 if os.path.exists(DB_FILE):
@@ -27,6 +36,8 @@ else:
 def cosine(a, b):
     a = np.array(a)
     b = np.array(b)
+    if a.shape != b.shape:
+        return -1.0
     return np.dot(a, b) / (np.linalg.norm(a)*np.linalg.norm(b))
 
 # ---------------- HOME ----------------
@@ -66,11 +77,7 @@ def register():
         h, w, _ = img.shape
         face = img[0:int(h/2), :]
 
-        emb = DeepFace.represent(
-            img_path=face,
-            enforce_detection=False,
-            model_name="ArcFace"
-        )[0]["embedding"]
+        emb = represent_face(face)
 
         database[f"{name}_{uid}"] = [emb]
 
@@ -101,11 +108,7 @@ def recognize():
         h, w, _ = img.shape
         face = img[0:int(h/2), :]
 
-        emb_live = DeepFace.represent(
-            img_path=face,
-            enforce_detection=False,
-            model_name="ArcFace"
-        )[0]["embedding"]
+        emb_live = represent_face(face)
 
         best_name = "Unknown"
         best_score = 0

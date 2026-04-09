@@ -11,7 +11,7 @@ Face recognition demo using Flask (backend) + HTML/JS (frontend) + DeepFace.
 	```
 3. Go to project folder:
 	```powershell
-	cd C:\Users\23030\OneDrive\Desktop\Face-App-Demo\Face-App
+	cd C:\Users\23030\OneDrive\Desktop\Face-App-Demo
 	```
 4. Install dependencies:
 	```powershell
@@ -51,7 +51,17 @@ This project is prepared for direct deploy on Render.
 3. Use these settings:
 	- Build command: `pip install -r requirements.txt`
 	- Start command: `gunicorn -w 1 -b 0.0.0.0:$PORT app:app`
+	- Environment variable: `DEEPFACE_MODEL=SFace`
 4. Deploy.
+
+### Render Memory Requirement
+
+DeepFace + TensorFlow can exceed 512Mi RAM on free plans.
+
+If logs show `Out of memory (used over 512Mi)`, use one of these:
+
+1. Upgrade Render instance to at least **2 GB RAM** (recommended).
+2. Keep free plan but run a lighter external face-embedding service and call it from this app.
 
 ### If Render still shows Python 3.14
 

@@ -8,3 +8,8 @@ services:
     startCommand: gunicorn -w 1 -b 0.0.0.0:$PORT app:app
     healthCheckPath: /health
     autoDeploy: true
+    envVars:
+      - key: DEEPFACE_MODEL
+        value: SFace
+      - key: DEEPFACE_DETECTOR
+        value: opencv
