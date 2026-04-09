@@ -39,7 +39,9 @@ This project is prepared for direct deploy on Render.
 ### Files used for deployment
 
 - `runtime.txt` -> forces compatible Python version (`3.11.9`)
+- `.python-version` -> backup Python version pin for platform toolchains
 - `Procfile` -> starts Gunicorn with dynamic port
+- `render.yaml` -> deployment blueprint so Render config is version-controlled
 - `requirements.txt` -> pinned dependency versions
 
 ### Steps
@@ -50,6 +52,13 @@ This project is prepared for direct deploy on Render.
 	- Build command: `pip install -r requirements.txt`
 	- Start command: `gunicorn -w 1 -b 0.0.0.0:$PORT app:app`
 4. Deploy.
+
+### If Render still shows Python 3.14
+
+1. Confirm latest commit is pushed to GitHub and includes `runtime.txt`, `.python-version`, and `render.yaml`.
+2. In Render service settings, verify **Root Directory** is empty (or `/`) unless you intentionally deploy a subfolder.
+3. Click **Manual Deploy** -> **Clear build cache & deploy latest commit**.
+4. Verify build logs show Python `3.11.9` before package installation starts.
 
 ### Notes
 
